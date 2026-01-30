@@ -5,7 +5,7 @@ export const API_CONFIG = {
   DEVELOPMENT_URL: 'http://localhost:3000/api/clientes',
   
   // Configuración del lead
-  LEAD_SOURCE: 'Tu Guía Digital',
+  LEAD_SOURCE: 'Legal Partners',
   
   // Campos obligatorios para la API (v2.0 - simplificado)
   REQUIRED_FIELDS: {

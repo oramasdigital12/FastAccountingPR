@@ -13,15 +13,15 @@ import banner1 from '../img/banner1.jpg';
 import banner3 from '../img/banner3.jpg';
 
 const professionalInfo = {
-  name: 'Tu Guía Digital',
-  phone: '9392283101',
-  email: 'tuguiadigital12@gmail.com',
+  name: 'Legal Partners',
+  phone: '7879990000',
+  email: 'contacto@legalpartners.com',
   location: {
     text: 'San Juan, PR',
     maps: 'https://maps.app.goo.gl/RdWtajo13S1nbTvs6'
   },
-  instagram: 'https://www.instagram.com/tuguiadigitalpr',
-  facebook: 'https://www.facebook.com/tuguiadigitalpr',
+  instagram: 'https://www.instagram.com/legalpartnerspr',
+  facebook: 'https://www.facebook.com/legalpartnerspr',
 };
 
 export default function LandingPage() {
@@ -66,7 +66,7 @@ export default function LandingPage() {
           width: '600px',
           height: '600px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 180, 219, 0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(26, 54, 93, 0.08) 0%, transparent 70%)',
           filter: 'blur(40px)'
         }} />
         
@@ -90,7 +90,7 @@ export default function LandingPage() {
           width: '450px',
           height: '450px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 180, 219, 0.05) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(26, 54, 93, 0.05) 0%, transparent 70%)',
           filter: 'blur(45px)'
         }} />
         
@@ -105,7 +105,7 @@ export default function LandingPage() {
         }}>
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00B4DB" strokeWidth="0.5"/>
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a365d" strokeWidth="0.5"/>
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
@@ -120,7 +120,7 @@ export default function LandingPage() {
         top: 0,
         background: 'rgba(255, 255, 255, 0.95)',
         backdropFilter: 'blur(10px)',
-        borderBottom: '1px solid rgba(0, 180, 219, 0.1)',
+        borderBottom: '1px solid rgba(26, 54, 93, 0.1)',
         padding: '0.75rem 1rem',
         zIndex: 100,
         boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)'
@@ -138,16 +138,16 @@ export default function LandingPage() {
               height: '40px',
               borderRadius: '50%',
               objectFit: 'cover',
-              boxShadow: '0 2px 8px rgba(0, 180, 219, 0.3)'
+              boxShadow: '0 2px 8px rgba(26, 54, 93, 0.3)'
             }} />
             <span style={{
               fontSize: 'clamp(1rem, 4vw, 1.5rem)',
               fontWeight: '700',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text'
-            }}>Tu Guía Digital</span>
+            }}>Legal Partners</span>
           </div>
           
           {/* Iconos de Redes Sociales */}
@@ -157,30 +157,30 @@ export default function LandingPage() {
             alignItems: 'center'
           }}>
             {/* Ubicación */}
-            <a
-              href={professionalInfo.location.maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={professionalInfo.location.text}
-              style={{
-                width: 'clamp(36px, 8vw, 40px)',
-                height: 'clamp(36px, 8vw, 40px)',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              <a
+                href={professionalInfo.location.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={professionalInfo.location.text}
+                style={{
+                  width: 'clamp(36px, 8vw, 40px)',
+                  height: 'clamp(36px, 8vw, 40px)',
+                  borderRadius: '50%',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 transition: 'all 0.3s ease',
-                boxShadow: '0 3px 10px rgba(0, 180, 219, 0.3)',
+                boxShadow: '0 3px 10px rgba(26, 54, 93, 0.3)',
                 textDecoration: 'none'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-2px) scale(1.05)';
-                e.currentTarget.style.boxShadow = '0 5px 15px rgba(0, 180, 219, 0.5)';
+                e.currentTarget.style.boxShadow = '0 5px 15px rgba(26, 54, 93, 0.5)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.boxShadow = '0 3px 10px rgba(0, 180, 219, 0.3)';
+                e.currentTarget.style.boxShadow = '0 3px 10px rgba(26, 54, 93, 0.3)';
               }}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{
@@ -271,7 +271,7 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section style={{
-        background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+        background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
         color: '#fff',
         padding: 'clamp(2rem, 8vw, 4rem) clamp(1rem, 4vw, 2rem)',
         textAlign: 'center',
@@ -341,7 +341,7 @@ export default function LandingPage() {
             fontWeight: '600',
             backdropFilter: 'blur(10px)'
           }}>
-            ✨ Especialistas en Tecnología
+            ⚖️ Expertos en Servicios Legales
           </div>
           
           <h1 style={{
@@ -352,13 +352,13 @@ export default function LandingPage() {
             textShadow: '0 2px 20px rgba(0, 0, 0, 0.1)',
             padding: '0 0.5rem'
           }}>
-            Domina la Tecnología <br/>
+            Defendemos tus Derechos <br/>
             <span style={{
               background: 'linear-gradient(to right, #fff, rgba(255,255,255,0.8))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text'
-            }}>Con Nuestros Talleres</span>
+            }}>Con Profesionalismo y Experiencia</span>
           </h1>
           
           <p style={{
@@ -370,7 +370,7 @@ export default function LandingPage() {
             padding: '0 0.5rem',
             lineHeight: '1.6'
           }}>
-            Más de 3 años de experiencia formando profesionales en cursos y talleres sabatinos especializados en tecnología.
+            Más de 15 años de experiencia brindando asesoría legal profesional y representación en casos civiles, penales y familiares.
           </p>
 
           <div style={{
@@ -381,10 +381,10 @@ export default function LandingPage() {
             padding: '0 0.5rem'
           }}>
             <button
-              onClick={() => openModal('información sobre los talleres')}
+              onClick={() => openModal('consulta legal gratuita')}
               style={{
                 background: '#fff',
-                color: '#00B4DB',
+                color: '#1a365d',
                 border: 'none',
                 borderRadius: '12px',
                 padding: 'clamp(1rem, 3vw, 1.2rem) clamp(1.5rem, 4vw, 2.5rem)',
@@ -441,7 +441,7 @@ export default function LandingPage() {
                 e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.5)';
               }}
             >
-              Ver Talleres
+              Ver Servicios
             </a>
           </div>
 
@@ -466,7 +466,7 @@ export default function LandingPage() {
               flexWrap: 'wrap'
             }}>
               <span>⭐</span>
-              <span>Más de 300 personas ya se comunicaron con nosotros</span>
+              <span>Más de 500 clientes satisfechos nos respaldan</span>
             </p>
           </div>
         </div>
@@ -487,7 +487,7 @@ export default function LandingPage() {
           right: 0,
           bottom: 0,
           opacity: 0.4,
-          backgroundImage: `radial-gradient(circle, rgba(0, 180, 219, 0.05) 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, rgba(26, 54, 93, 0.05) 1px, transparent 1px)`,
           backgroundSize: '30px 30px',
           pointerEvents: 'none'
         }} />
@@ -503,12 +503,12 @@ export default function LandingPage() {
             <div style={{
               fontSize: '3rem',
               fontWeight: '800',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
               marginBottom: '0.5rem'
-            }}>3+</div>
+            }}>15+</div>
             <p style={{
               color: '#666',
               fontWeight: '600',
@@ -520,24 +520,24 @@ export default function LandingPage() {
             <div style={{
               fontSize: '3rem',
               fontWeight: '800',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
               marginBottom: '0.5rem'
-            }}>300+</div>
+            }}>500+</div>
             <p style={{
               color: '#666',
               fontWeight: '600',
               margin: 0
-            }}>Estudiantes Satisfechos</p>
+            }}>Clientes Satisfechos</p>
           </div>
           
           <div>
             <div style={{
               fontSize: '3rem',
               fontWeight: '800',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -547,7 +547,7 @@ export default function LandingPage() {
               color: '#666',
               fontWeight: '600',
               margin: 0
-            }}>Práctico y Efectivo</p>
+            }}>Compromiso y Profesionalismo</p>
           </div>
         </div>
       </section>
@@ -567,14 +567,14 @@ export default function LandingPage() {
           }}>
             <span style={{
               display: 'inline-block',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
               color: '#fff',
               borderRadius: '30px',
               padding: '0.5rem 1.25rem',
               marginBottom: '1rem',
               fontSize: 'clamp(0.8rem, 2vw, 0.9rem)',
               fontWeight: '600'
-            }}>Nuestros Talleres</span>
+            }}>Nuestros Servicios</span>
             
             <h2 style={{
               fontSize: 'clamp(1.75rem, 5vw, 2.5rem)',
@@ -583,12 +583,12 @@ export default function LandingPage() {
               marginBottom: '1rem',
               padding: '0 0.5rem'
             }}>
-              Aprende <span style={{
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              Asesoría <span style={{
+                background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text'
-              }}>Tecnología</span> de Forma Práctica
+              }}>Legal Profesional</span>
             </h2>
             
             <p style={{
@@ -599,7 +599,7 @@ export default function LandingPage() {
               padding: '0 1rem',
               lineHeight: '1.6'
             }}>
-              Talleres sabatinos diseñados para que domines las herramientas tecnológicas más demandadas
+              Servicios legales especializados diseñados para proteger tus derechos y resolver tus casos con éxito
             </p>
           </div>
 
@@ -616,33 +616,31 @@ export default function LandingPage() {
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
               transition: 'transform 0.3s, box-shadow 0.3s',
               cursor: 'pointer',
-              border: '1px solid rgba(0, 180, 219, 0.1)'
+              border: '1px solid rgba(26, 54, 93, 0.1)'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-8px)';
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 180, 219, 0.15)';
+              e.currentTarget.style.boxShadow = '0 12px 32px rgba(26, 54, 93, 0.15)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
             }}
-            onClick={() => openModal('los talleres de Microsoft Office')}>
+            onClick={() => openModal('consulta sobre Derecho Civil')}>
               <div style={{
                 width: '70px',
                 height: '70px',
                 borderRadius: '20px',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '1.5rem',
-                boxShadow: '0 4px 16px rgba(0, 180, 219, 0.3)'
+                boxShadow: '0 4px 16px rgba(26, 54, 93, 0.3)'
               }}>
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="3" y="3" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
-                  <rect x="14" y="3" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
-                  <rect x="14" y="14" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
+                  <path d="M3 7C3 5.89543 3.89543 5 5 5H19C20.1046 5 21 5.89543 21 7V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7Z" stroke="white" strokeWidth="2"/>
+                  <path d="M8 9H16M8 13H16" stroke="white" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
               </div>
               
@@ -651,14 +649,14 @@ export default function LandingPage() {
                 fontWeight: '700',
                 color: '#1a1a1a',
                 marginBottom: '1rem'
-              }}>Microsoft Office</h3>
+              }}>Derecho Civil</h3>
               
               <p style={{
                 color: '#666',
                 lineHeight: '1.6',
                 marginBottom: '1.5rem'
               }}>
-                Domina Word, Excel, PowerPoint y más. Desde lo básico hasta técnicas avanzadas.
+                Asesoría especializada en contratos, propiedades, disputas comerciales y más.
               </p>
               
               <ul style={{
@@ -666,25 +664,25 @@ export default function LandingPage() {
                 padding: 0,
                 margin: '0 0 1.5rem 0'
               }}>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Excel avanzado</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Contratos y acuerdos</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Presentaciones profesionales</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Derecho inmobiliario</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Documentos efectivos</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Disputas comerciales</span>
                 </li>
               </ul>
               
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  openModal('información sobre el taller de Microsoft Office');
+                  openModal('consulta sobre servicios de Derecho Civil');
                 }}
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                   color: '#fff',
                   border: 'none',
                   borderRadius: '12px',
@@ -693,7 +691,7 @@ export default function LandingPage() {
                   fontSize: '1rem',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(0, 180, 219, 0.3)',
+                  boxShadow: '0 4px 12px rgba(26, 54, 93, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -701,11 +699,11 @@ export default function LandingPage() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 219, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(26, 54, 93, 0.4)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 180, 219, 0.3)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(26, 54, 93, 0.3)';
                 }}
               >
                 <span>Más información</span>
@@ -723,34 +721,32 @@ export default function LandingPage() {
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
               transition: 'transform 0.3s, box-shadow 0.3s',
               cursor: 'pointer',
-              border: '1px solid rgba(0, 180, 219, 0.1)'
+              border: '1px solid rgba(26, 54, 93, 0.1)'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-8px)';
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 180, 219, 0.15)';
+              e.currentTarget.style.boxShadow = '0 12px 32px rgba(26, 54, 93, 0.15)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
             }}
-            onClick={() => openModal('el curso de Canva Básico')}>
+            onClick={() => openModal('consulta sobre Derecho Penal')}>
               <div style={{
                 width: '70px',
                 height: '70px',
                 borderRadius: '20px',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '1.5rem',
-                boxShadow: '0 4px 16px rgba(0, 180, 219, 0.3)'
+                boxShadow: '0 4px 16px rgba(26, 54, 93, 0.3)'
               }}>
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="3" y="3" width="18" height="18" rx="2" stroke="white" strokeWidth="2"/>
-                  <path d="M3 9H21" stroke="white" strokeWidth="2"/>
-                  <path d="M9 3V21" stroke="white" strokeWidth="2"/>
-                  <circle cx="15" cy="6" r="1.5" fill="white"/>
-                  <path d="M12 15L14 17L18 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               
@@ -759,14 +755,14 @@ export default function LandingPage() {
                 fontWeight: '700',
                 color: '#1a1a1a',
                 marginBottom: '1rem'
-              }}>Canva Básico</h3>
+              }}>Derecho Penal</h3>
               
               <p style={{
                 color: '#666',
                 lineHeight: '1.6',
                 marginBottom: '1.5rem'
               }}>
-                Crea diseños profesionales sin experiencia previa. Aprende a usar Canva para contenido visual impactante.
+                Defensa experta en casos criminales. Protegemos tus derechos con experiencia y dedicación.
               </p>
               
               <ul style={{
@@ -774,25 +770,25 @@ export default function LandingPage() {
                 padding: 0,
                 margin: '0 0 1.5rem 0'
               }}>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Diseño gráfico básico</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Defensa criminal</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Plantillas y herramientas</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Apelaciones</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Contenido para redes</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Representación en corte</span>
                 </li>
               </ul>
               
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  openModal('información sobre el curso de Canva Básico');
+                  openModal('consulta sobre servicios de Derecho Penal');
                 }}
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                   color: '#fff',
                   border: 'none',
                   borderRadius: '12px',
@@ -801,7 +797,7 @@ export default function LandingPage() {
                   fontSize: '1rem',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(0, 180, 219, 0.3)',
+                  boxShadow: '0 4px 12px rgba(26, 54, 93, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -809,11 +805,11 @@ export default function LandingPage() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 219, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(26, 54, 93, 0.4)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 180, 219, 0.3)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(26, 54, 93, 0.3)';
                 }}
               >
                 <span>Más información</span>
@@ -831,33 +827,33 @@ export default function LandingPage() {
               boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
               transition: 'transform 0.3s, box-shadow 0.3s',
               cursor: 'pointer',
-              border: '1px solid rgba(0, 180, 219, 0.1)'
+              border: '1px solid rgba(26, 54, 93, 0.1)'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-8px)';
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 180, 219, 0.15)';
+              e.currentTarget.style.boxShadow = '0 12px 32px rgba(26, 54, 93, 0.15)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
             }}
-            onClick={() => openModal('los talleres de computación básica')}>
+            onClick={() => openModal('consulta sobre Derecho Familiar')}>
               <div style={{
                 width: '70px',
                 height: '70px',
                 borderRadius: '20px',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '1.5rem',
-                boxShadow: '0 4px 16px rgba(0, 180, 219, 0.3)'
+                boxShadow: '0 4px 16px rgba(26, 54, 93, 0.3)'
               }}>
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="2" y="3" width="20" height="14" rx="2" stroke="white" strokeWidth="2"/>
-                  <path d="M8 21H16" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M12 17V21" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M7 10L10 13L7 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="white" strokeWidth="2"/>
+                  <path d="M12 6V12L16 14" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+                  <circle cx="8" cy="10" r="1.5" fill="white"/>
+                  <circle cx="16" cy="10" r="1.5" fill="white"/>
                 </svg>
               </div>
               
@@ -866,14 +862,14 @@ export default function LandingPage() {
                 fontWeight: '700',
                 color: '#1a1a1a',
                 marginBottom: '1rem'
-              }}>Computación Básica</h3>
+              }}>Derecho Familiar</h3>
               
               <p style={{
                 color: '#666',
                 lineHeight: '1.6',
                 marginBottom: '1.5rem'
               }}>
-                Fundamentos esenciales para principiantes. Aprende desde cero con métodos prácticos y sencillos.
+                Asesoría sensible y profesional en divorcios, custodia, pensión alimentaria y más.
               </p>
               
               <ul style={{
@@ -881,25 +877,25 @@ export default function LandingPage() {
                 padding: 0,
                 margin: '0 0 1.5rem 0'
               }}>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Windows y navegación</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Divorcios y separaciones</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Internet y correo</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Custodia de menores</span>
                 </li>
-                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#00B4DB' }}>
-                  ✓ <span style={{ color: '#666' }}>Seguridad digital</span>
+                <li style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#1a365d' }}>
+                  ✓ <span style={{ color: '#666' }}>Pensión alimentaria</span>
                 </li>
               </ul>
               
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  openModal('información sobre el taller de Computación Básica');
+                  openModal('consulta sobre servicios de Derecho Familiar');
                 }}
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                   color: '#fff',
                   border: 'none',
                   borderRadius: '12px',
@@ -908,7 +904,7 @@ export default function LandingPage() {
                   fontSize: '1rem',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(0, 180, 219, 0.3)',
+                  boxShadow: '0 4px 12px rgba(26, 54, 93, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -916,11 +912,11 @@ export default function LandingPage() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 219, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(26, 54, 93, 0.4)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 180, 219, 0.3)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(26, 54, 93, 0.3)';
                 }}
               >
                 <span>Más información</span>
@@ -949,7 +945,7 @@ export default function LandingPage() {
           height: '100px',
           opacity: 0.05
         }} preserveAspectRatio="none" viewBox="0 0 1200 100">
-          <path d="M0,30 Q300,60 600,30 T1200,30 L1200,0 L0,0 Z" fill="#00B4DB"/>
+          <path d="M0,30 Q300,60 600,30 T1200,30 L1200,0 L0,0 Z" fill="#1a365d"/>
         </svg>
         <div style={{
           maxWidth: '1200px',
@@ -961,7 +957,7 @@ export default function LandingPage() {
           }}>
             <span style={{
               display: 'inline-block',
-              background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
               color: '#fff',
               borderRadius: '30px',
               padding: '0.5rem 1.25rem',
@@ -978,11 +974,11 @@ export default function LandingPage() {
               padding: '0 0.5rem'
             }}>
               Lo que dicen nuestros <span style={{
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text'
-              }}>estudiantes</span>
+              }}>clientes</span>
             </h2>
           </div>
 
@@ -1006,7 +1002,7 @@ export default function LandingPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.6'
               }}>
-                "Excelentes talleres! Aprendí todo lo necesario para usar Excel en mi trabajo. Los instructores son muy pacientes y explican todo claramente."
+                "Excelente servicio legal! Me ayudaron a resolver mi caso de divorcio con profesionalismo y empatía. Siempre respondieron mis dudas rápidamente."
               </p>
               <div style={{
                 display: 'flex',
@@ -1017,7 +1013,7 @@ export default function LandingPage() {
                   width: '50px',
                   height: '50px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1047,7 +1043,7 @@ export default function LandingPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.6'
               }}>
-                "Desde que tomé el taller de redes sociales, mi negocio ha crecido increíblemente. Ahora sé cómo promocionarme efectivamente."
+                "Me representaron en un caso penal complicado y lograron el mejor resultado posible. Su experiencia y dedicación marcaron la diferencia."
               </p>
               <div style={{
                 display: 'flex',
@@ -1058,7 +1054,7 @@ export default function LandingPage() {
                   width: '50px',
                   height: '50px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1088,7 +1084,7 @@ export default function LandingPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.6'
               }}>
-                "Nunca pensé que podría aprender computación a mi edad. Los talleres son muy accesibles y me siento mucho más segura usando la tecnología."
+                "Gracias a ellos pude resolver un caso de propiedad que llevaba años sin solución. Su conocimiento del derecho civil es impresionante."
               </p>
               <div style={{
                 display: 'flex',
@@ -1099,7 +1095,7 @@ export default function LandingPage() {
                   width: '50px',
                   height: '50px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                  background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1137,12 +1133,12 @@ export default function LandingPage() {
               marginBottom: '1rem',
               padding: '0 0.5rem'
             }}>
-              Nuestros <span style={{
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+              Nuestro <span style={{
+                background: 'linear-gradient(135deg, #1a365d 0%, #d4af37 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text'
-              }}>Talleres</span> en Acción
+              }}>Bufete</span> Legal
             </h2>
           </div>
 
@@ -1159,7 +1155,7 @@ export default function LandingPage() {
             }}
             onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}>
-              <img src={banner1} alt="Taller en acción" style={{
+              <img src={banner1} alt="Oficina Legal" style={{
                 width: '100%',
                 height: '300px',
                 objectFit: 'cover'
@@ -1174,7 +1170,7 @@ export default function LandingPage() {
             }}
             onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}>
-              <img src={banner3} alt="Taller en acción" style={{
+              <img src={banner3} alt="Oficina Legal" style={{
                 width: '100%',
                 height: '300px',
                 objectFit: 'cover'
@@ -1187,7 +1183,7 @@ export default function LandingPage() {
       {/* CTA Final Section */}
       <section style={{
         padding: 'clamp(3rem, 8vw, 5rem) clamp(1rem, 3vw, 2rem)',
-        background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+        background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
         color: '#fff',
         textAlign: 'center',
         position: 'relative',
@@ -1255,7 +1251,7 @@ export default function LandingPage() {
             lineHeight: '1.2',
             padding: '0 0.5rem'
           }}>
-            ¿Listo para comenzar tu aprendizaje?
+            ¿Necesitas Asesoría Legal?
           </h2>
           
           <p style={{
@@ -1265,14 +1261,14 @@ export default function LandingPage() {
             padding: '0 1rem',
             lineHeight: '1.6'
           }}>
-            Contáctanos hoy y descubre cómo nuestros talleres pueden ayudarte a dominar la tecnología
+            Contáctanos hoy y descubre cómo podemos ayudarte a resolver tu caso legal con experiencia y profesionalismo
           </p>
           
           <button
-            onClick={() => openModal('inscribirme en los talleres')}
+            onClick={() => openModal('consulta legal')}
             style={{
               background: '#fff',
-              color: '#00B4DB',
+              color: '#1a365d',
               border: 'none',
               borderRadius: '12px',
               padding: 'clamp(1.2rem, 3vw, 1.5rem) clamp(2rem, 5vw, 3rem)',
@@ -1330,7 +1326,7 @@ export default function LandingPage() {
             <span style={{
               fontSize: 'clamp(1.2rem, 4vw, 1.5rem)',
               fontWeight: '700'
-            }}>Tu Guía Digital</span>
+            }}>Legal Partners</span>
           </div>
           
           <p style={{
@@ -1339,7 +1335,7 @@ export default function LandingPage() {
             fontSize: 'clamp(0.9rem, 2vw, 1rem)',
             padding: '0 1rem'
           }}>
-            Especialistas en talleres de tecnología | San Juan, Puerto Rico
+            Expertos en servicios legales | San Juan, Puerto Rico
           </p>
           
           <div style={{
@@ -1351,25 +1347,25 @@ export default function LandingPage() {
             padding: '0 1rem'
           }}>
             <a href={`mailto:${professionalInfo.email}`} style={{
-              color: '#00B4DB',
+              color: '#d4af37',
               textDecoration: 'none',
               transition: 'color 0.2s',
               fontSize: 'clamp(0.85rem, 2vw, 1rem)',
               wordBreak: 'break-all'
             }}
             onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#00B4DB'}>
+            onMouseLeave={(e) => e.currentTarget.style.color = '#d4af37'}>
               {professionalInfo.email}
             </a>
             <a href={`tel:+1${professionalInfo.phone}`} style={{
-              color: '#00B4DB',
+              color: '#d4af37',
               textDecoration: 'none',
               transition: 'color 0.2s',
               fontSize: 'clamp(0.85rem, 2vw, 1rem)'
             }}
             onMouseEnter={(e) => e.currentTarget.style.color = '#fff'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#00B4DB'}>
-              (939) 228-3101
+            onMouseLeave={(e) => e.currentTarget.style.color = '#d4af37'}>
+              (787) 999-0000
             </a>
           </div>
           
@@ -1380,7 +1376,7 @@ export default function LandingPage() {
             fontSize: 'clamp(0.8rem, 2vw, 0.9rem)',
             padding: '0 1rem'
           }}>
-            © 2026 Tu Guía Digital. Todos los derechos reservados.
+            © 2026 Legal Partners. Todos los derechos reservados.
           </div>
         </div>
       </footer>
@@ -1396,8 +1392,8 @@ export default function LandingPage() {
       {/* WhatsApp Button Component */}
       <WhatsAppButton 
         phoneNumber={professionalInfo.phone}
-        message="Hola! Me gustaría obtener más información sobre los talleres de tecnología."
-        onClickOverride={() => openModal('los talleres de tecnología')}
+        message="Hola! Me gustaría obtener más información sobre los servicios legales."
+        onClickOverride={() => openModal('consulta legal')}
       />
 
       

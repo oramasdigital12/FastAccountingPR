@@ -98,36 +98,38 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
     }
   };
 
-  // Enviar formulario
+  // Enviar formulario - OPTIMIZADO para redirección rápida
   const handleSubmit = async () => {
     setIsSubmitting(true);
     setStep(3); // Mostrar loading
 
     try {
-      // Intentar enviar a LeadsPro si está configurado
-      if (validarConfiguracionAPI()) {
-        console.log('📤 Enviando lead a FacturaPro...');
-        const result = await enviarLeadAFacturaPro({
-          nombre: formData.nombre,
-          telefono: formData.telefono
-        });
-
-        if (result.success) {
-          console.log('✅ Lead registrado exitosamente');
-        } else {
-          console.warn('⚠️ Error al registrar lead:', result.message);
-        }
-      }
-
-      // Esperar un momento para mostrar el éxito
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
       // Preparar mensaje para WhatsApp
       const message = `Hola! Me llamo ${formData.nombre.trim()}, mi teléfono es ${formData.telefono}. Me interesa ${context}. ¿Podrías darme más información?`;
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       
       // Detectar si es móvil
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      
+      // Enviar a LeadsPro EN SEGUNDO PLANO (sin esperar)
+      if (validarConfiguracionAPI()) {
+        console.log('📤 Enviando lead a FacturaPro en segundo plano...');
+        enviarLeadAFacturaPro({
+          nombre: formData.nombre,
+          telefono: formData.telefono
+        }).then(result => {
+          if (result.success) {
+            console.log('✅ Lead registrado exitosamente');
+          } else {
+            console.warn('⚠️ Error al registrar lead:', result.message);
+          }
+        }).catch(err => {
+          console.error('❌ Error al registrar lead:', err);
+        });
+      }
+
+      // Redirigir RÁPIDO (solo 600ms para mostrar animación de éxito)
+      await new Promise(resolve => setTimeout(resolve, 600));
       
       // Abrir WhatsApp
       if (isMobile) {
@@ -136,10 +138,10 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
         window.open(whatsappUrl, '_blank');
       }
 
-      // Cerrar modal después de un momento
+      // Cerrar modal inmediatamente después
       setTimeout(() => {
         handleClose();
-      }, 500);
+      }, 200);
 
     } catch (error) {
       console.error('❌ Error al procesar:', error);
@@ -233,7 +235,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
                 height: '4px',
                 borderRadius: '2px',
                 background: step >= s 
-                  ? 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)'
+                  ? 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)'
                   : '#e0e0e0',
                 transition: 'all 0.3s ease'
               }}
@@ -297,7 +299,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
                   transition: 'border-color 0.3s',
                   boxSizing: 'border-box'
                 }}
-                onFocus={(e) => !errors.nombre && (e.target.style.borderColor = '#00B4DB')}
+                onFocus={(e) => !errors.nombre && (e.target.style.borderColor = '#1a365d')}
                 onBlur={(e) => !errors.nombre && (e.target.style.borderColor = '#e0e0e0')}
               />
               {errors.nombre && (
@@ -316,7 +318,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
               onClick={handleNext}
               style={{
                 width: '100%',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 color: '#fff',
                 border: 'none',
                 borderRadius: '12px',
@@ -325,7 +327,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
                 fontWeight: '700',
                 cursor: 'pointer',
                 transition: 'transform 0.2s, box-shadow 0.2s',
-                boxShadow: '0 4px 16px rgba(0, 180, 219, 0.3)',
+                boxShadow: '0 4px 16px rgba(26, 54, 93, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -333,11 +335,11 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 219, 0.4)';
+                e.currentTarget.style.boxShadow = '0 6px 20px rgba(26, 54, 93, 0.4)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 16px rgba(0, 180, 219, 0.3)';
+                e.currentTarget.style.boxShadow = '0 4px 16px rgba(26, 54, 93, 0.3)';
               }}
             >
               <span>Continuar</span>
@@ -381,7 +383,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
+                background: 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)',
                 margin: '0 auto 1rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -429,7 +431,7 @@ export default function LeadModal({ isOpen, onClose, context, whatsappNumber }: 
                   transition: 'border-color 0.3s',
                   boxSizing: 'border-box'
                 }}
-                onFocus={(e) => !errors.telefono && (e.target.style.borderColor = '#00B4DB')}
+                onFocus={(e) => !errors.telefono && (e.target.style.borderColor = '#1a365d')}
                 onBlur={(e) => !errors.telefono && (e.target.style.borderColor = '#e0e0e0')}
               />
               {errors.telefono && (

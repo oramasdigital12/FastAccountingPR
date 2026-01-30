@@ -1,417 +1,297 @@
 import { useState, useEffect } from 'react'
-import logoImage from '../img/logo.jpg'
-import banner1 from '../img/banner1.jpg'
-import banner3 from '../img/banner3.jpg'
 import LeadModal from '../components/LeadModal'
-import { debugSupabaseAuth } from '../utils/supabaseHelper'
-
-// Configuración del profesional - Editable fácilmente
-const professionalInfo = {
-  name: 'Tu Guía Digital',
-  title: 'Especialistas en talleres de tecnología',
-  description: 'Más de 3 años de experiencia en cursos y talleres sabatinos en tecnología.',
-  
-  // Links de contacto y redes sociales
-  location: {
-    text: 'San Juan, PR',
-    maps: 'https://maps.app.goo.gl/RdWtajo13S1nbTvs6'
-  },
-  email: 'tuguiadigital12@gmail.com',
-  phone: '9392283101',
-  whatsapp: '9392283101',
-  website: 'https://guiadigitalpr.netlify.app',
-  instagram: 'https://www.instagram.com/tuguiadigitalpr',
-  facebook: 'https://www.facebook.com/tuguiadigitalpr',
-  
-  // Imágenes del carousel
-  feedbacks: [
-    {
-      id: 1,
-      image: banner1,
-      category: 'Talleres'
-    },
-    {
-      id: 3,
-      image: banner3,
-      category: 'Tecnología'
-    }
-  ]
-}
+import landingConfig from '../config/landingConfig'
 
 function Funnel1() {
+  // Leer configuración desde landingConfig
+  const { business, theme, funnel, header } = landingConfig;
+  
   const [currentFeedback, setCurrentFeedback] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalContext] = useState('los talleres de tecnología');
+
+  // Obtener social links - puede estar en business.social o header.social
+  const socialLinks = business.social || 
+    (header?.social?.enabled && header?.social?.links 
+      ? {
+          instagram: header.social.links.find((l: any) => l.platform === 'instagram')?.url,
+          facebook: header.social.links.find((l: any) => l.platform === 'facebook')?.url,
+          twitter: header.social.links.find((l: any) => l.platform === 'twitter')?.url,
+          linkedin: header.social.links.find((l: any) => l.platform === 'linkedin')?.url,
+        }
+      : {});
+
+  // Usar las imágenes del funnel config o fallback
+  const images = funnel?.images || [
+    { src: '/img/banner1.jpg', alt: business.name },
+    { src: '/img/banner3.jpg', alt: business.name }
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentFeedback((prev) => 
-        prev === professionalInfo.feedbacks.length - 1 ? 0 : prev + 1
-      );
+      setCurrentFeedback((prev) => (prev === images.length - 1 ? 0 : prev + 1));
     }, 3000);
-    
-    if (import.meta.env.DEV) {
-      console.log('🔧 Modo desarrollo - Debug de Supabase Auth:');
-      debugSupabaseAuth();
-    }
+    return () => clearInterval(timer);
+  }, [images.length]);
 
+  // Actualizar título y favicon dinámicamente según el config
+  useEffect(() => {
+    // Actualizar título del sitio
+    document.title = `${business.name} - ${funnel?.title || 'Consulta Gratis'}`;
+    
+    // Actualizar favicon
+    const faviconLink = document.querySelector("link[rel*='icon']") as HTMLLinkElement;
+    const logoUrl = funnel?.logo || header?.logo?.src || '/img/logo.jpg';
+    
+    if (faviconLink) {
+      faviconLink.href = logoUrl;
+    } else {
+      // Si no existe, crear el link del favicon
+      const newFavicon = document.createElement('link');
+      newFavicon.rel = 'icon';
+      newFavicon.type = 'image/x-icon';
+      newFavicon.href = logoUrl;
+      document.head.appendChild(newFavicon);
+    }
+  }, [business.name, funnel?.logo, funnel?.title, header?.logo?.src]);
+
+  // Eliminar TODOS los min-height del body y root cuando el funnel esté activo
+  useEffect(() => {
+    const body = document.body;
+    const html = document.documentElement;
+    const root = document.getElementById('root');
+    const funnelPage = document.querySelector('.funnel-page') as HTMLElement;
+    const container = document.querySelector('.funnel-page .container') as HTMLElement;
+    const card = document.querySelector('.funnel-page .card') as HTMLElement;
+    
+    // Guardar estilos originales
+    const originalStyles = {
+      bodyMinHeight: body.style.minHeight,
+      htmlMinHeight: html.style.minHeight,
+      rootMinHeight: root?.style.minHeight || '',
+    };
+    
+    // Forzar altura automática y color de fondo OSCURO para el funnel
+    const bgColor = '#1a1f2e'; // Color de fondo oscuro del funnel (siempre)
+    
+    body.style.minHeight = 'auto';
+    body.style.height = 'auto';
+    body.style.backgroundColor = bgColor;
+    body.style.background = bgColor;
+    
+    html.style.minHeight = 'auto';
+    html.style.height = 'auto';
+    html.style.backgroundColor = bgColor;
+    html.style.background = bgColor;
+    
+    if (root) {
+      root.style.minHeight = 'auto';
+      root.style.height = 'auto';
+      root.style.backgroundColor = bgColor;
+      root.style.background = bgColor;
+    }
+    if (funnelPage) {
+      funnelPage.style.minHeight = 'auto';
+      funnelPage.style.height = 'auto';
+      funnelPage.style.backgroundColor = bgColor;
+      funnelPage.style.background = bgColor;
+    }
+    if (container) {
+      container.style.minHeight = 'auto';
+      container.style.height = 'auto';
+      container.style.backgroundColor = bgColor;
+      container.style.background = bgColor;
+    }
+    if (card) {
+      card.style.minHeight = 'auto';
+      card.style.height = 'auto';
+    }
+    
+    // Cleanup: restaurar estilos originales cuando se desmonte
     return () => {
-      clearInterval(timer);
+      body.style.minHeight = originalStyles.bodyMinHeight;
+      html.style.minHeight = originalStyles.htmlMinHeight;
+      if (root) root.style.minHeight = originalStyles.rootMinHeight;
     };
   }, []);
 
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
   return (
-    <div className="container" style={{ position: 'relative' }}>
-      {/* Background Decorativo Moderno */}
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: -1,
-        pointerEvents: 'none',
-        overflow: 'hidden'
+    <div className="funnel-page" style={{ 
+      minHeight: 'auto', 
+      height: 'auto',
+      display: 'block',
+      backgroundColor: '#1a1f2e',
+      background: '#1a1f2e'
+    }}>
+      <div className="container" style={{ 
+        minHeight: 'auto', 
+        height: 'auto',
+        paddingBottom: 0,
+        marginBottom: 0,
+        display: 'block',
+        backgroundColor: '#1a1f2e',
+        background: '#1a1f2e'
       }}>
-        {/* Gradiente de fondo */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
-        }} />
-        
-        {/* Círculos decorativos */}
-        <div style={{
-          position: 'absolute',
-          top: '-10%',
-          right: '-5%',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%)',
-          filter: 'blur(60px)'
-        }} />
-        
-        <div style={{
-          position: 'absolute',
-          bottom: '-10%',
-          left: '-5%',
-          width: '400px',
-          height: '400px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%)',
-          filter: 'blur(50px)'
-        }} />
-        
-        {/* Patrón de puntos */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundImage: 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-          opacity: 0.3
-        }} />
-        
-        {/* Formas geométricas flotantes */}
-        <svg style={{
-          position: 'absolute',
-          top: '20%',
-          left: '10%',
-          width: '80px',
-          height: '80px',
-          opacity: 0.1,
-          animation: 'float 6s ease-in-out infinite'
-        }} viewBox="0 0 100 100">
-          <rect x="20" y="20" width="60" height="60" fill="white" transform="rotate(45 50 50)"/>
-        </svg>
-        
-        <svg style={{
-          position: 'absolute',
-          bottom: '20%',
-          right: '15%',
-          width: '60px',
-          height: '60px',
-          opacity: 0.1,
-          animation: 'float 8s ease-in-out infinite reverse'
-        }} viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="30" fill="none" stroke="white" strokeWidth="4"/>
-        </svg>
-      </div>
-      
-      <div className="card" style={{ position: 'relative', zIndex: 1 }}>
-        {/* Feedback Slideshow */}
-        <div className="feedback-section-top">
-          <div className="feedback-slideshow">
-            {professionalInfo.feedbacks.map((feedback, index) => (
-              <div
-                key={feedback.id}
-                className={`feedback-slide ${index === currentFeedback ? 'active' : ''}`}
-              >
-                <img src={feedback.image} alt={`Feedback ${feedback.id}`} className="banner-image" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Card Header with Logo */}
-        <div className="card-header">
-          <div className="header-main">
-            <div className="avatar">
-              <img 
-                src={logoImage}
-                alt={professionalInfo.name}
-                className="avatar-image"
-              />
-            </div>
-          </div>
-          <div className="header-content">
-            <h1 className="title">{professionalInfo.name}</h1>
-            <h2 className="subtitle">{professionalInfo.title}</h2>
-            <p className="description">{professionalInfo.description}</p>
-            
-            {/* Iconos de Redes Sociales y Contacto */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'center',
-              gap: '1rem',
-              marginTop: '1.5rem',
-              marginBottom: '1rem',
-              flexWrap: 'wrap'
-            }}>
-              {/* Ubicación */}
-              <a
-                href={professionalInfo.location.maps}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={professionalInfo.location.text}
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(0, 180, 219, 0.3)',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 219, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 180, 219, 0.3)';
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="white"/>
-                </svg>
-              </a>
-
-              {/* Website */}
-              <a
-                href={professionalInfo.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Sitio Web"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(102, 126, 234, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.3)';
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="10" stroke="white" strokeWidth="2"/>
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="white"/>
-                </svg>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href={professionalInfo.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Instagram"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(240, 148, 51, 0.3)',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(240, 148, 51, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(240, 148, 51, 0.3)';
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" strokeWidth="2"/>
-                  <circle cx="12" cy="12" r="4" stroke="white" strokeWidth="2"/>
-                  <circle cx="18" cy="6" r="1.5" fill="white"/>
-                </svg>
-              </a>
-
-              {/* Facebook */}
-              <a
-                href={professionalInfo.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Facebook"
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  background: '#1877F2',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(24, 119, 242, 0.3)',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px) scale(1.1)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(24, 119, 242, 0.5)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(24, 119, 242, 0.3)';
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="white"/>
-                </svg>
-              </a>
-            </div>
-            
-            {/* Validación Social */}
-            <div style={{
-              marginTop: '1rem',
-              padding: '0.75rem 1.5rem',
-              background: 'rgba(37, 211, 102, 0.1)',
-              border: '1px solid rgba(37, 211, 102, 0.3)',
-              borderRadius: '12px',
-              textAlign: 'center'
-            }}>
-              <span style={{
-                color: '#25D366',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.5rem'
-              }}>
-                ⭐ Más de 300 personas ya se comunicaron por aquí.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Call-to-Action Principal */}
-        <div style={{ 
-          padding: '0 2rem 2rem 2rem',
-          textAlign: 'center'
+        <div className="card" style={{ 
+          paddingBottom: 0, 
+          marginBottom: 0,
+          display: 'block'
         }}>
-          <button
-            onClick={openModal}
-            style={{
-              width: '100%',
-              background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '12px',
-              padding: '1.2rem 2rem',
+          
+          {/* Banner Carousel */}
+          <div className="banner" style={{ margin: 0, padding: 0 }}>
+            <div className="feedback-slideshow">
+              {images.map((image: any, index: number) => (
+                <div
+                  key={index}
+                  className={`feedback-slide ${currentFeedback === index ? 'active' : ''}`}
+                  style={{ height: '100%' }}
+                >
+                  <img 
+                    src={image.src} 
+                    alt={image.alt}
+                    style={{ 
+                      width: '100%', 
+                      height: '100%', 
+                      objectFit: 'cover',
+                      objectPosition: 'center'
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Header con Logo */}
+          <div className="card-header">
+            <div className="header-main">
+              <div className="avatar">
+                <img 
+                  src={funnel?.logo || header?.logo?.src || '/img/logo.jpg'} 
+                  alt={business.name}
+                  className="avatar-image"
+                />
+              </div>
+            </div>
+
+            <h1 className="title" style={{ 
+              color: 'white',
+              fontSize: '1.5rem',
               fontWeight: '600',
-              fontSize: '1.2rem',
-              boxShadow: '0 4px 16px rgba(37, 211, 102, 0.3)',
-              cursor: 'pointer',
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-              minHeight: '48px'
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 211, 102, 0.4)';
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 16px rgba(37, 211, 102, 0.3)';
-            }}
+              margin: '0.5rem 0'
+            }}>
+              {business.name}
+            </h1>
+            
+            <p className="subtitle" style={{ 
+              color: theme.colors.accent || '#d4af37',
+              fontSize: '1.1rem',
+              fontWeight: '800',
+              margin: '0.5rem 0',
+              letterSpacing: '0.5px'
+            }}>
+              {funnel?.title || business.tagline}
+            </p>
+            
+            <p className="description" style={{ 
+              color: 'rgba(255, 255, 255, 0.85)',
+              fontSize: '0.9rem',
+              lineHeight: '1.5',
+              margin: '0.75rem 0',
+              padding: '0 1rem'
+            }}>
+              {funnel?.description || `Más de 15 años de experiencia brindando ${business.industry} profesional y representación en casos civiles, penales y familiares.`}
+            </p>
+          </div>
+
+          {/* Iconos de redes sociales (estilo original) */}
+          <div className="social-icons">
+            {business.location?.text && (
+              <a
+                href={business.location.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon location"
+                title="Ubicación"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </a>
+            )}
+
+            <a
+              href={business.location?.mapsUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-icon web"
+              title="Sitio Web"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+              </svg>
+            </a>
+
+            {socialLinks?.instagram && (
+              <a
+                href={socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon instagram"
+                title="Instagram"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+            )}
+
+            {socialLinks?.facebook && (
+              <a
+                href={socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon facebook"
+                title="Facebook"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+            )}
+          </div>
+
+          {/* Social Proof */}
+          <div className="social-proof">
+            <p>
+              <span style={{ fontSize: '1.2rem' }}>⭐</span>
+              {funnel?.socialProof || `Más de 500 clientes satisfechos nos respaldan`}
+            </p>
+          </div>
+
+          {/* CTA Button */}
+          <button 
+            onClick={openModal} 
+            className="cta-button"
+            style={{ marginBottom: '1rem' }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-            </svg>
-            📲 Hablar con nosotros
+            <span style={{ marginRight: '8px' }}>💬</span>
+            {funnel?.ctaText || 'Hablar con nosotros'}
           </button>
         </div>
-
       </div>
 
-      {/* Lead Modal Component */}
+      {/* Modal fuera del container */}
       <LeadModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        context={modalContext}
-        whatsappNumber={professionalInfo.whatsapp}
+        context={funnel?.modalContext || `servicios de ${business.industry}`}
+        whatsappNumber={business.whatsapp}
       />
-      
-      <style>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0) rotate(0deg);
-          }
-          50% {
-            transform: translateY(-20px) rotate(10deg);
-          }
-        }
-      `}</style>
     </div>
   );
 }
 
 export default Funnel1
-
