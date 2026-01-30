@@ -7,10 +7,9 @@ interface CTASectionProps {
   config: any;
   theme: any;
   onCTAClick: (action: string) => void;
-  variant?: 'intermediate' | 'final';
 }
 
-export default function CTASection({ config, theme, onCTAClick, variant = 'final' }: CTASectionProps) {
+export default function CTASection({ config, theme, onCTAClick }: CTASectionProps) {
   const handleCTAClick = (action: string, href?: string) => {
     if (!action && !href) return;
     
